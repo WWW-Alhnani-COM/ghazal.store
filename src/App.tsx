@@ -8,7 +8,7 @@ const initialProducts:Product[] = [
  {id:1,name:'صندوق هدية المولود',category:'هدايا المواليد',price:285,image:photo('photo-1519710164239-da123dc03ef4'),tag:'الأكثر طلباً',description:'صندوق أنيق بتفاصيل ناعمة، يمكن إضافة اسم المولود وتاريخ الميلاد بالتطريز.',custom:true},
  {id:2,name:'باقة ورد بتغليف غزل',category:'باقات الورد',price:190,image:photo('photo-1490750967868-88aa4486c946'),description:'باقة ورد مختارة بعناية وتغليف بتفاصيل تحمل لمسة غزل.'},
  {id:3,name:'سلة هدايا شخصية',category:'سلال الهدايا',price:320,image:photo('photo-1511988617509-a57c8a288659'),tag:'جديد',description:'سلة هدايا بتنسيق حسب المناسبة والألوان التي تفضلينها.',custom:true},
- {id:4,name:'طقم تطريز بالاسم',category:'تطريز الأسماء',price:145,image:photo('photo-1455390582262-044cmoo3a8b'),description:'قطعة مطرزة بالاسم بخيوط مختارة وتفاصيل دقيقة.',custom:true},
+ {id:4,name:'طقم تطريز بالاسم',category:'تطريز الأسماء',price:145,image:'/images/embroidered-name-set.webp',description:'قطعة مطرزة بالاسم بخيوط مختارة وتفاصيل دقيقة.',custom:true},
  {id:5,name:'هدية لمة وذكرى',category:'هدايا المناسبات',price:220,image:photo('photo-1513475382585-d06e58bcb0e0'),description:'هدية مصممة لتبقى ذكرى جميلة في المناسبات الخاصة.'},
  {id:6,name:'بوكس الورد الصغير',category:'باقات الورد',price:165,image:photo('photo-1526047932273-341f2a7631f9'),description:'تنسيق ورد أنيق بحجم لطيف مناسب للإهداء.'},
  {id:7,name:'طقم استقبال المولود',category:'هدايا المواليد',price:360,image:photo('photo-1519689680058-324335c77eba'),tag:'اختيار غزل',description:'مجموعة استقبال متناسقة مع إمكانية تطريز الاسم.',custom:true},
