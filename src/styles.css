@@ -276,7 +276,7 @@ button,input,textarea{font-family:inherit}
  pointer-events:none;
  background:
   linear-gradient(180deg,rgba(217,168,181,.18) 0%,rgba(217,168,181,.08) 48%,rgba(248,233,232,0) 100%),
-  linear-gradient(90deg,rgba(54,31,40,.62) 0%,rgba(72,39,51,.43) 24%,rgba(92,53,68,.20) 48%,rgba(128,80,95,.06) 72%,rgba(128,80,95,0) 100%);
+  linear-gradient(90deg,rgba(128,80,95,0) 0%,rgba(128,80,95,.06) 28%,rgba(92,53,68,.20) 52%,rgba(72,39,51,.43) 76%,rgba(54,31,40,.62) 100%);
 }
 .categories-section .category-rail,
 .category-rail{
