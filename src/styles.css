@@ -260,11 +260,23 @@ button,input,textarea{font-family:inherit}
  .review-card,.whatsapp-float,.review-controls button{transition:none}
 }
 
-/* Ghazal: soft rose hero overlay and clean category scrolling */
-.hero-slideshow:before{
+/* Ghazal: subtle full-hero rose overlay; remove inherited circular decoration */
+.hero.hero-slideshow:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-2;
+ width:auto;
+ height:auto;
+ left:0;
+ top:0;
+ border:0;
+ border-radius:0;
+ opacity:1;
+ pointer-events:none;
  background:
-  linear-gradient(180deg,rgba(169,110,128,.72) 0%,rgba(217,168,181,.43) 38%,rgba(248,233,232,.08) 100%),
-  linear-gradient(90deg,rgba(72,39,51,.38) 0%,rgba(111,66,81,.22) 48%,rgba(128,80,95,.06) 100%);
+  linear-gradient(180deg,rgba(217,168,181,.28) 0%,rgba(217,168,181,.15) 42%,rgba(248,233,232,.035) 100%),
+  linear-gradient(90deg,rgba(54,31,40,.30) 0%,rgba(72,39,51,.18) 42%,rgba(128,80,95,.035) 100%);
 }
 .categories-section .category-rail,
 .category-rail{
