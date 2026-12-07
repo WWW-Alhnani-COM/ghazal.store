@@ -289,3 +289,16 @@ button,input,textarea{font-family:inherit}
  width:0;
  height:0;
 }
+
+
+/* Ghazal: white hero note and truly centered header logo */
+.hero-slideshow .hero-note,
+.hero-slideshow .hero-note span{
+ color:#fff;
+}
+.header .brand{
+ position:absolute;
+ left:50%;
+ transform:translateX(-50%);
+ z-index:2;
+}
