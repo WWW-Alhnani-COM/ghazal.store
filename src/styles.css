@@ -259,3 +259,21 @@ button,input,textarea{font-family:inherit}
 @media(prefers-reduced-motion:reduce){
  .review-card,.whatsapp-float,.review-controls button{transition:none}
 }
+
+/* Ghazal: soft rose hero overlay and clean category scrolling */
+.hero-slideshow:before{
+ background:
+  linear-gradient(180deg,rgba(169,110,128,.72) 0%,rgba(217,168,181,.43) 38%,rgba(248,233,232,.08) 100%),
+  linear-gradient(90deg,rgba(72,39,51,.38) 0%,rgba(111,66,81,.22) 48%,rgba(128,80,95,.06) 100%);
+}
+.categories-section .category-rail,
+.category-rail{
+ scrollbar-width:none;
+ -ms-overflow-style:none;
+}
+.categories-section .category-rail::-webkit-scrollbar,
+.category-rail::-webkit-scrollbar{
+ display:none;
+ width:0;
+ height:0;
+}
