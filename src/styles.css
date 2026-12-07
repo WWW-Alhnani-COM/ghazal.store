@@ -364,3 +364,11 @@ button,input,textarea{font-family:inherit}
   margin:0!important;
  }
 }
+
+/* Ghazal: subtle dark text shadow for hero copy */
+.hero-slideshow .hero-copy .eyebrow,
+.hero-slideshow .hero-copy h1,
+.hero-slideshow .hero-copy>p,
+.hero-slideshow .hero-copy .hero-note{
+ text-shadow:0 1px 3px rgba(0,0,0,.22);
+}
