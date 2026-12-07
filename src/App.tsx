@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowUpLeft, Search, ShoppingBag, Menu, X, Heart, Plus, Minus, Instagram, MessageCircle, Flower2, Gift, Sparkles, Truck, ShieldCheck, ChevronLeft, SlidersHorizontal, Check, Trash2, LayoutDashboard, Package, Users, ClipboardList, TrendingUp, Eye, Pencil, Send, Phone, MapPin, Star } from 'lucide-react';
 
@@ -17,6 +17,12 @@ const initialProducts:Product[] = [
 const categories = ['الكل','هدايا المواليد','تطريز الأسماء','باقات الورد','سلال الهدايا','هدايا المناسبات'];
 type CartLine = {product:Product;qty:number;name:string};
 const money = (n:number)=>new Intl.NumberFormat('ar-SA').format(n)+' ر.س';
+const heroSlides = [
+ {image:photo('photo-1519710164239-da123dc03ef4',1800),eyebrow:'هدية تشبه إحساسك',title:'لأن أجمل الهدايا',accent:'تحمل اسماً وحكاية.',description:'ننسج لكِ تفاصيل هديتك بحب، من تطريز الاسم إلى تنسيق الورد وصناديق الذكريات.',note:'كل قطعة تُجهّز بعناية لتكون لكِ وحدك',caption:'لحظات تستحق أن تُهدى'},
+ {image:photo('photo-1490750967868-88aa4486c946',1800),eyebrow:'تفاصيل من القلب',title:'وردة، وذكرى،',accent:'وأثر لا يُنسى.',description:'اختاري تنسيقاً يحمل مشاعرك، واتركي لنا مهمة تحويله إلى هدية استثنائية.',note:'تنسيقات مختارة بذوق غزل',caption:'جمال يليق بمن تحبين'},
+ {image:photo('photo-1513475382585-d06e58bcb0e0',1800),eyebrow:'لأنها تستحق',title:'اصنعي لحظتها',accent:'على طريقتك.',description:'هدايا شخصية وتطريز بأسماء وعبارات تجعل كل قطعة أقرب إلى القلب.',note:'لمستك الخاصة تصنع الفرق',caption:'هدية تحكي قصتها'}
+];
+
 
 export default function App(){
  const [page,setPage]=useState<'home'|'shop'|'about'|'contact'|'admin'>('home');
@@ -26,6 +32,8 @@ export default function App(){
  const [cartOpen,setCartOpen]=useState(false); const [mobileOpen,setMobileOpen]=useState(false); const [adminTab,setAdminTab]=useState('overview');
  const [checkout,setCheckout]=useState(false); const [done,setDone]=useState(false); const [customer,setCustomer]=useState({name:'',phone:'',city:'',notes:''});
  const [customName,setCustomName]=useState(''); const [toast,setToast]=useState('');
+ const [heroIndex,setHeroIndex]=useState(0);
+ useEffect(()=>{const timer=window.setInterval(()=>setHeroIndex(i=>(i+1)%heroSlides.length),7000);return ()=>window.clearInterval(timer)},[]);
  const filtered=useMemo(()=>products.filter(p=>(category==='الكل'||p.category===category)&&(`${p.name} ${p.category}`.includes(search))),[products,category,search]);
  const notify=(s:string)=>{setToast(s);window.setTimeout(()=>setToast(''),2300)};
  const add=(p:Product)=>{setCart(old=>{const found=old.find(x=>x.product.id===p.id&&x.name===customName);return found?old.map(x=>x===found?{...x,qty:x.qty+1}:x):[...old,{product:p,qty:1,name:p.custom?customName:''}]});setSelected(null);setCustomName('');setCartOpen(true);notify('أضيف المنتج إلى سلتك')};
@@ -44,14 +52,22 @@ export default function App(){
   {searchOpen&&<div className="search-strip"><Search size={18}/><input autoFocus placeholder="ابحثي عن هدية…" value={search} onChange={e=>{setSearch(e.target.value);setPage('shop')}}/><button onClick={()=>{setSearch('');setSearchOpen(false)}}><X size={18}/></button></div>}
   <main>
   {page==='home'&&<>
-   <section className="hero">
-    <motion.div className="hero-copy" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.7,ease:"easeOut"}}><span className="eyebrow"><span/> هدية تشبه إحساسك</span><h1>لأن أجمل الهدايا<br/><em>تحمل اسماً وحكاية.</em></h1><p>ننسج لكِ تفاصيل هديتك بحب، من تطريز الاسم إلى تنسيق الورد وصناديق الذكريات.</p><div className="hero-ctas"><button className="primary-btn" onClick={()=>nav('shop')}>اكتشفي المجموعة <ArrowLeft size={17}/></button><button className="text-btn" onClick={()=>nav('about')}>قصة غزل <ArrowUpLeft size={16}/></button></div><div className="hero-note"><span>✳</span> كل قطعة تُجهّز بعناية لتكون لكِ وحدك</div></motion.div>
-    <motion.div className="hero-visual" initial={{opacity:0,scale:.96}} animate={{opacity:1,scale:1}} transition={{duration:.85,delay:.12,ease:"easeOut"}}><div className="hero-image" style={{backgroundImage:`url(${photo('photo-1519710164239-da123dc03ef4',1200)})`}}/><div className="hero-stamp"><Flower2/><span>MADE WITH<br/>LOVE</span></div><div className="hero-caption"><span>01 / 03</span><b>لحظات تستحق أن تُهدى</b></div></motion.div>
+   <section className="hero hero-slideshow">
+    <AnimatePresence mode="sync"><motion.div key={heroIndex} className="hero-backdrop" style={{backgroundImage:`url(${heroSlides[heroIndex].image})`}} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:1.35}} /></AnimatePresence>
+    <div className="hero-glass-orb" aria-hidden="true"/>
+    <AnimatePresence mode="wait"><motion.div key={heroIndex} className="hero-copy hero-glass-card" initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-12}} transition={{duration:.65,ease:"easeOut"}}>
+     <span className="eyebrow"><span/> {heroSlides[heroIndex].eyebrow}</span>
+     <h1>{heroSlides[heroIndex].title}<br/><em>{heroSlides[heroIndex].accent}</em></h1>
+     <p>{heroSlides[heroIndex].description}</p>
+     <div className="hero-ctas"><button className="primary-btn" onClick={()=>nav('shop')}>اكتشفي المجموعة <ArrowLeft size={17}/></button><button className="text-btn" onClick={()=>nav('about')}>قصة غزل <ArrowUpLeft size={16}/></button></div>
+     <div className="hero-note"><span>✳</span> {heroSlides[heroIndex].note}</div>
+    </motion.div></AnimatePresence>
+    <div className="hero-slide-footer"><span>{String(heroIndex+1).padStart(2,'0')} <i>/</i> 03</span><b>{heroSlides[heroIndex].caption}</b><div className="hero-dots">{heroSlides.map((slide,index)=><button key={slide.caption} className={heroIndex===index?'active':''} onClick={()=>setHeroIndex(index)} aria-label={`الشريحة ${index+1}`}/>)}</div></div>
    </section>
    <section className="trust-row"><div><Gift/><span><b>هدايا مخصصة</b><small>تفاصيل تحمل اسمك</small></span></div><div><Flower2/><span><b>تنسيق بعناية</b><small>كل تفصيلة لها معنى</small></span></div><div><Truck/><span><b>توصيل موثوق</b><small>حتى بابك بكل حب</small></span></div><div><ShieldCheck/><span><b>جودة غزل</b><small>اختيارات تليق بك</small></span></div></section>
-   <section className="section categories-section"><div className="section-heading"><div><span className="eyebrow">اختاري مناسبتك</span><h2>هدية لكل حكاية</h2></div><button className="under-link" onClick={()=>nav('shop')}>جميع التصنيفات <ArrowLeft size={16}/></button></div><div className="category-grid">{categories.slice(1).map((c,i)=><motion.button className="category-tile" key={c} onClick={()=>{setCategory(c);nav('shop')}} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.48,delay:i*.07}} whileHover={{y:-7}} whileTap={{scale:.98}}><div className="category-photo" style={{backgroundImage:`url(${[photo('photo-1519689680058-324335c77eba'),photo('photo-1513364776144-60967b0f800f'),photo('photo-1490750967868-88aa4486c946'),photo('photo-1511988617509-a57c8a288659'),photo('photo-1513475382585-d06e58bcb0e0')][i]})`}}/><span>{c}</span><small>اكتشفي المجموعة</small><ArrowLeft size={16}/></motion.button>)}</div></section>
+   <section className="section categories-section"><div className="section-heading"><div><span className="eyebrow">اختاري مناسبتك</span><h2>هدية لكل حكاية</h2></div><button className="under-link" onClick={()=>nav('shop')}>جميع التصنيفات <ArrowLeft size={16}/></button></div><div className="category-rail">{categories.slice(1).map((c,i)=><motion.button className="category-tile" key={c} onClick={()=>{setCategory(c);nav('shop')}} initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.45,delay:i*.06}} whileHover={{y:-5}} whileTap={{scale:.97}}><div className="category-photo" style={{backgroundImage:`url(${[photo('photo-1519689680058-324335c77eba'),photo('photo-1513364776144-60967b0f800f'),photo('photo-1490750967868-88aa4486c946'),photo('photo-1511988617509-a57c8a288659'),photo('photo-1513475382585-d06e58bcb0e0')][i]})`}}/><span>{c}</span><small>اكتشفي المجموعة</small></motion.button>)}</div></section>
    <section className="section products-section"><div className="section-heading"><div><span className="eyebrow">اختياراتنا لكِ</span><h2>قطع نحبها في غزل</h2><p>تفاصيل صغيرة تصنع فرحة كبيرة.</p></div><button className="under-link" onClick={()=>nav('shop')}>تسوقي المجموعة <ArrowLeft size={16}/></button></div><div className="product-grid">{products.slice(0,4).map(p=><ProductCard key={p.id} p={p} onOpen={()=>setSelected(p)} favorite={favorites.includes(p.id)} onFav={()=>setFavorites(f=>f.includes(p.id)?f.filter(x=>x!==p.id):[...f,p.id])}/>)}</div></section>
-   <section className="personal-banner"><div><span className="eyebrow">لمستك الخاصة</span><h2>اسمك… يجعل الهدية<br/>أقرب إلى القلب.</h2><p>اختاري القطعة، وأخبرينا بالاسم أو العبارة التي تريدين تطريزها.</p><button className="light-btn" onClick={()=>nav('shop')}>ابدئي بتخصيص هديتك <ArrowLeft size={17}/></button></div><div className="banner-image" style={{backgroundImage:`url(${photo('photo-1455390582262-044cmoo3a8b')})`}}/></section>
+   <section className="personal-banner"><div className="personal-banner-content"><span className="eyebrow">لمستك الخاصة</span><span className="personal-kicker"><Sparkles size={14}/> هدية تحمل توقيعك</span><h2>اسمك… يجعل الهدية<br/>أقرب إلى القلب.</h2><p>اختاري القطعة، وأخبرينا بالاسم أو العبارة التي تريدين تطريزها. نصنعها لكِ بعناية لتصبح ذكرى لا تشبه سواها.</p><button className="light-btn" onClick={()=>nav('shop')}>ابدئي بتخصيص هديتك <ArrowLeft size={17}/></button><div className="personal-signature">GH A Z A L <span>•</span> MADE WITH LOVE</div></div><div className="personal-banner-art" aria-hidden="true"><div className="personal-art-photo"/><div className="personal-art-seal"><Flower2/><span>MADE<br/>FOR YOU</span></div><span className="personal-art-caption">تفاصيل صغيرة، أثر كبير</span></div></section>
    <section className="quote-section"><span>“</span><p>ليست مجرد هدية، إنها طريقة أخرى لنقول<br/>أنا أتذكرك… وأهتم بك.</p><small>بكل حب، غزل</small></section>
   </>}
   {page==='shop'&&<section className="shop-page section"><div className="page-intro"><span className="eyebrow">متجر غزل</span><h1>اختاري هديتك</h1><p>تصفحي مجموعتنا واختاري التفاصيل التي تشبه مناسبتك.</p></div><div className="shop-toolbar"><div className="filter-pills">{categories.map(c=><button key={c} className={category===c?'chosen':''} onClick={()=>setCategory(c)}>{c}</button>)}</div><span><SlidersHorizontal size={15}/> {filtered.length} منتجات</span></div><div className="product-grid">{filtered.map(p=><ProductCard key={p.id} p={p} onOpen={()=>setSelected(p)} favorite={favorites.includes(p.id)} onFav={()=>setFavorites(f=>f.includes(p.id)?f.filter(x=>x!==p.id):[...f,p.id])}/>)}</div>{filtered.length===0&&<div className="empty">لا توجد منتجات مطابقة لبحثك.</div>}</section>}
